@@ -1,4 +1,4 @@
-// Delalo: opens from the copy on the phone, so it works with no internet.
+// delalo: opens from the copy on the phone, so it works with no internet.
 const CACHE = 'kartlar-v1';
 const FILES = ['./', 'index.html', 'manifest.json', 'fonts/intertight-latin.woff2', 'fonts/intertight-latin-ext.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-mask.png'];
 const fill = () => caches.open(CACHE).then(async c => { for (const f of FILES) if (!(await c.match(f))) await c.add(new Request(f, { cache: 'reload' })); });

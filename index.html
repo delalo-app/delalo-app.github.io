@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <!-- Nothing leaves this app: the browser itself blocks every address but our own, and runs only the scripts below. Renew the sha256 values after any change to a script. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rcgvcodA214KW0bUMHRpjuuBKTC4C/QVSYY9f86iJ/c=' 'sha256-SIIdZRTZUZsNDDSy9XlocNHLqQZw0EFlTyGZxhex1XE=' 'sha256-B1moo1g8I+dptxhRHC6QqsyRkiGLkTQmrCd9kzify0U='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rcgvcodA214KW0bUMHRpjuuBKTC4C/QVSYY9f86iJ/c=' 'sha256-SIIdZRTZUZsNDDSy9XlocNHLqQZw0EFlTyGZxhex1XE=' 'sha256-5Ns6KWjtQvX+6xnukywhcAUVx9lCQq2y2lCPIGI1laI='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Delalo">
+<meta name="apple-mobile-web-app-title" content="delalo">
 <meta name="theme-color" content="#f3f6fc">
 <link rel="preload" href="fonts/intertight-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<title>Delalo</title>
-<!-- Delalo: flash cards for a teacher to be. -->
+<title>delalo</title>
+<!-- delalo: flash cards for a teacher to be. -->
 <script>
 // Açık, koyu, or like the phone itself (the default). Set before anything is drawn, so there is no flash.
 window.setTheme = () => {
@@ -274,7 +274,7 @@ nav button.on svg{transform:scale(1.08)}
 #boot.go .hi span{animation:aIn .45s .25s var(--ease) both}#boot.go .hi span+span{animation-delay:.5s}
 @keyframes up{from{transform:translateY(130%)}to{transform:none}}@keyframes wave{from{transform:rotate(-24deg)}to{transform:rotate(6deg)}}
 .opening #main,.opening #nav,.opening .fab,.opening .topbar{visibility:hidden}
-/* only in Delalo */
+/* only in delalo */
 body[data-tab=cards] nav{right:88px}
 .cat{display:block;line-height:0}.cat svg{display:block;width:100%;height:100%;overflow:visible}
 .face .big,.k,.q .big{white-space:pre-wrap}.face .big{padding-bottom:.14em;max-height:100%;overflow-y:auto;scrollbar-width:none;overflow-wrap:anywhere}
@@ -348,11 +348,11 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
   });
 })();
 </script>
-<div class="topbar" id="topbar">Delalo</div>
+<div class="topbar" id="topbar">delalo</div>
 <main id="main">
-  <section class="screen" id="s-cards" data-title="Delalo">
+  <section class="screen" id="s-cards" data-title="delalo">
     <div class="hd"><button class="pop" aria-label="Kedi"></button><p><span id="hello" style="color:var(--ink)">Merhaba</span><br><b id="sTotal">0</b> kart, <b id="sDone">0</b> öğrenildi</p><button class="icon" data-more aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button></div>
-    <h1 class="hero">Delalo</h1>
+    <h1 class="hero">delalo</h1>
     <button class="cta" id="cta"><span></span><i>→</i></button>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -361,7 +361,7 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
     <div class="chips" id="chips"></div>
     <div class="lbar" id="lbar" hidden><button data-a="name">Adını değiştir</button><button class="g0" data-a="del">Listeyi sil</button></div>
     <div class="list" id="list"></div>
-    <div class="sig"><b>Delalo</b></div>
+    <div class="sig"><b>delalo</b></div>
   </section>
 
   <section class="screen" id="s-practice" data-title="Çalış" hidden>
@@ -394,7 +394,7 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
   </section>
 
   <section class="screen" id="s-more" data-title="Ayarlar" hidden>
-    <div class="hd"><button class="pop" aria-label="Kedi"></button><p>Delalo</p></div>
+    <div class="hd"><button class="pop" aria-label="Kedi"></button><p>delalo</p></div>
     <h1 class="hero">Ayarlar</h1>
     <h3 class="rv">Görünüm</h3>
     <div class="box rv"><div class="seg3" id="themeSet"><button data-t="auto">Otomatik</button><button data-t="light">Açık</button><button data-t="dark">Koyu</button></div>
@@ -421,7 +421,7 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
         <p style="margin:0;font-size:13.5px;color:var(--muted)">Ya da Chrome’da <b>⋮</b> menüsü, sonra <b>Ana ekrana ekle</b>. Xiaomi’de simge çıkmazsa Chrome simgesine basılı tut, <b>Uygulama bilgileri › Diğer izinler</b> bölümünde <b>Ana ekran kısayolları</b> iznini aç, sonra tekrar dene.</p>
       </div>
     </div>
-    <div class="sig"><b>Delalo</b></div>
+    <div class="sig"><b>delalo</b></div>
   </section>
 </main>
 
@@ -465,7 +465,7 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
-/* Delalo */
+/* delalo */
 (() => {
 const KEY = 'kartlar.v1', DAY = 86400000;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

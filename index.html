@@ -31,7 +31,7 @@ setTheme(); matchMedia('(prefers-color-scheme:dark)').addEventListener('change',
   --ink:#1c2540; --ink2:rgba(28,37,64,.8); --muted:#5f6a85; --line:rgba(28,37,64,.1);
   --acc:#3a68ea; --on:#fff; --acc-text:#2f59d0; --acc-soft:#e6edff;
   --ok:#24804a; --ok-soft:#e2f4e8; --no:#cf3b35; --no-soft:#fdeaea;
-  --nav:#fff; --s1:#e3e9f6; --s2:#d3dcef; --edge:rgba(28,37,64,.07); --pen:#dc3f38;
+  --nav:#fff; --s1:#e3e9f6; --s2:#d3dcef; --edge:rgba(28,37,64,.07);
   --sky:#d8ecff; --hill:#8fd39a; --hi:#1c2540; --hi2:#2f59d0;
   --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; --serif:var(--sans);
   --jp:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
@@ -44,7 +44,7 @@ html[data-theme=dark]{
   --ink:#eef1f8; --ink2:rgba(238,241,248,.8); --muted:#9aa5bd; --line:rgba(255,255,255,.1);
   --acc:#8fb0ff; --on:#0e1a38; --acc-text:#8fb0ff; --acc-soft:#25314f;
   --ok:#7ccf98; --ok-soft:#1d3528; --no:#ff8f88; --no-soft:#3b2225;
-  --nav:#232a39; --s1:#1b212d; --s2:#171c26; --edge:rgba(255,255,255,.09); --pen:#ff8f88;
+  --nav:#232a39; --s1:#1b212d; --s2:#171c26; --edge:rgba(255,255,255,.09);
   --sky:#18233f; --hill:#2c6a4d; --hi:#fff; --hi2:#a9c2ff;
 }
 @font-face{font-family:"Inter Tight";font-weight:400 600;font-display:swap;src:url(fonts/intertight-latin.woff2) format("woff2")}
@@ -62,7 +62,6 @@ main{position:absolute;inset:0;overscroll-behavior:contain;overflow-y:auto;-webk
 @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.75)}50%{opacity:1;transform:scale(1.15)}}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(var(--r))}}
 .screen{animation:aIn .5s var(--ease) both}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -213,8 +212,6 @@ textarea{resize:none}
 .done h2{letter-spacing:-.045em;font-size:40px;font-weight:500;margin:10px 0 6px;line-height:1}
 .done p{color:var(--ink2);margin:0 0 26px}
 .done .btn{margin-bottom:10px}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
-.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 
 .box{background:var(--bg2);border-radius:20px;padding:16px}
 .box p{margin:0 0 12px;color:var(--ink2);font-size:15px}
@@ -252,8 +249,8 @@ nav button.on svg{transform:scale(1.08)}
 .toast button{border:0;background:var(--acc);color:var(--on);font-weight:600;font-size:14.5px;border-radius:10px;padding:7px 12px}
 /* swipe to delete */
 .sw{position:relative;overflow:hidden;transition:height .3s var(--ease),opacity .3s}
-.sw .bins{position:absolute;inset:0 0 0 auto;width:152px;display:flex;visibility:hidden}.sw .bins button{flex:1;border:0;background:#f0c35a;color:#241a05;font-weight:600;font-size:15px}.sw .bins .del{background:#d9534f;color:#fff}
-.sw.slide .bins{visibility:visible}.sw.far .bins{width:100%}.sw.far .bins button:first-child{display:none}
+.sw .bins{position:absolute;inset:0 0 0 auto;width:96px;display:flex;visibility:hidden}.sw .bins button{flex:1;border:0;background:#f0c35a;color:#241a05;font-weight:600;font-size:15px}.sw .bins .del{background:#d9534f;color:#fff}
+.sw.slide .bins{visibility:visible}.sw.far .bins{width:100%}
 .sw .item{position:relative;z-index:1;touch-action:pan-y;cursor:pointer}
 .sw.gone{opacity:0}
 /* trash */
@@ -291,10 +288,7 @@ body[data-tab=cards] nav{right:88px}
 
 .face.front,.face.back{box-shadow:0 0 0 1px var(--edge)}
 .box .seg3{background:var(--paper)}
-/* marked in red pen */
-.mark{position:relative;width:200px;margin:0 auto}.mark .pen{position:absolute;right:-26px;top:-14px;width:92px;height:76px;transform:rotate(9deg);color:var(--pen);animation:pop .5s .55s var(--spring) both}.mark .pen svg{width:100%!important;height:100%!important;overflow:visible}
-.mark>.cat{width:112px;height:112px;margin:0 auto}
-.chip.new{background:var(--acc-soft);color:var(--acc-text)}.lp{padding:0 20px 4px}.box .lp{padding:0 16px 4px;margin:0 -16px}.box .lp .chip:not(.on,.new){background:var(--paper)}#eDeck,#bulkDeck{margin-top:8px}
+.chip.new{background:var(--acc-soft);color:var(--acc-text)}.lp{padding:0 20px 4px}.box .lp{padding:0 16px 4px;margin:0 -16px}.box .lp .chip:not(.on,.new){background:var(--paper)}#eDeck{margin-top:8px}
 .acts{display:flex;flex-direction:column;gap:10px}
 input[type=file]{display:none}
 @media(max-height:480px){#s-practice .hd,#p-cards .cnt,#p-cards .prog{display:none}.ttl{margin-bottom:12px}.stage{height:calc(100dvh - 240px)!important;margin-bottom:30px}.grade{min-height:54px}.grade button.gr,.grade .btn{height:54px}.face{padding:14px 22px}.face .hint{display:none}}
@@ -365,7 +359,7 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
 
   <section class="screen" id="s-practice" data-title="Çalış" hidden>
     <div class="hd"><button class="pop" aria-label="Kedi"></button><p><span id="pInfo"></span></p><button class="icon" data-more aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button></div>
-    <div class="ttl"><h1 class="hero">Çalış</h1><button class="lbtn" id="pList">Öğrenilecekler</button></div>
+    <div class="ttl"><h1 class="hero">Çalış</h1><button class="lbtn" id="pList">Tüm kartlar</button></div>
     <div id="p-cards">
       <div class="cnt"><span id="cCount"></span><button class="icon" id="undo" aria-label="Son cevabı geri al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div>
       <div class="prog"><i id="cBar"></i></div>
@@ -391,23 +385,13 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
     <h3 class="rv">Görünüm</h3>
     <div class="box rv"><div class="seg3" id="themeSet"><button data-t="auto">Otomatik</button><button data-t="light">Açık</button><button data-t="dark">Koyu</button></div>
       <p style="margin:12px 0 0;font-size:13.5px;color:var(--muted)">Otomatik: telefon koyu moddaysa koyu, değilse açık açılır.</p></div>
-    <h3 class="rv">Toplu ekle</h3>
-    <div class="box rv">
-      <p>Her satıra bir kart: <b>ön = arka</b></p>
-      <textarea id="bulk" rows="6" placeholder="apple = elma&#10;teacher = öğretmen"></textarea>
-      <span class="field">Hangi listeye?</span>
-      <div class="chips lp" id="bLists"></div>
-      <input id="bulkDeck" autocomplete="off" maxlength="60" placeholder="Yeni listenin adı" hidden>
-      <button class="btn block" id="bulkGo" style="margin-top:14px">Ekle</button>
-    </div>
     <h3 class="rv">Listeler</h3>
     <div class="box rv"><button class="btn block" id="mkGo" style="margin-bottom:12px">+ Yeni liste</button><div class="trash" id="decks"></div></div>
     <h3 class="rv">Yedek</h3>
     <div class="box rv">
-      <p>Kartların sadece bu telefonda durur. Ara sıra yedek al. Aynı dosyayı başka bir telefonda açınca kartların oraya gelir.</p>
+      <p>Kartların sadece bu telefonda durur. Ara sıra yedek al.</p>
       <button class="btn block soft" id="exp">Yedek al</button>
-      <label class="btn block soft" style="margin-top:8px">Yedek ya da Anki dosyası aç<input type="file" id="imp" accept=".json,.txt,.tsv,.csv,application/json,text/plain,text/csv"></label>
-      <p style="margin:12px 0 0;font-size:13.5px;color:var(--muted)">Anki’den: Dosya, Dışa Aktar, düz metin notlar. Resimler ve sesler gelmez.</p>
+      <label class="btn block soft" style="margin-top:8px">Yedeği aç<input type="file" id="imp" accept=".json,.txt,.tsv,.csv,application/json,text/plain,text/csv"></label>
     </div>
     <h3 class="rv">Çöp kutusu</h3>
     <div class="box rv">
@@ -423,8 +407,6 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
         <p style="margin:0;font-size:13.5px;color:var(--muted)">Ya da Chrome’da <b>⋮</b> menüsü, sonra <b>Ana ekrana ekle</b>. Xiaomi’de simge çıkmazsa Chrome simgesine basılı tut, <b>Uygulama bilgileri › Diğer izinler</b> bölümünde <b>Ana ekran kısayolları</b> iznini aç, sonra tekrar dene.</p>
       </div>
     </div>
-    <h3 class="rv">Açılış animasyonu</h3>
-    <div class="box rv"><div class="seg3" id="openSet"><button data-n="1">Açık</button><button data-n="0">Kapalı</button></div></div>
     <div class="sig"><b>Kartlar</b></div>
   </section>
 </main>
@@ -443,9 +425,9 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
   <textarea id="eFront" rows="2" placeholder="Kelime ya da soru"></textarea>
   <label class="field" for="eBack">Arka yüz</label>
   <textarea id="eBack" rows="2" placeholder="Anlamı ya da cevabı"></textarea>
-  <label class="field" for="eNote">Not (istersen)</label>
+  <label class="field" for="eNote" id="nLab">Not (istersen)</label>
   <input id="eNote" autocomplete="off" placeholder="Cevabın altında küçük yazar">
-  <span class="field">Liste</span>
+  <span class="field">Hangi listeye?</span>
   <div class="chips lp" id="eLists"></div>
   <input id="eDeck" autocomplete="off" maxlength="60" placeholder="Yeni listenin adı" hidden>
   <div class="row" style="margin-top:20px">
@@ -465,11 +447,7 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
 <div class="sheet" id="opt">
   <div class="grab"></div>
   <h2>Ne çalışalım?</h2>
-  <div class="label">Liste</div>
-  <div class="pick" id="pick"></div>
-  <div class="label">Önce hangi yüz görünsün?</div>
-  <div class="seg3" id="side"><button data-n="1">Ön</button><button data-n="0">Arka</button></div>
-  <button class="btn block" id="optOk" style="margin-top:20px">Başla</button>
+  <div class="pick" id="pick" style="margin-top:16px"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -490,13 +468,18 @@ if (!db) {
   // unreadable data is put aside, never thrown away
   const old = localStorage.getItem(KEY); if (old) localStorage.setItem(KEY + '.broken', old);
   db = { cards: [], trash: [], settings: {} };
-  [['Bana dokun', 'Burası cevap yüzü. Öğrendiysen sağa, öğrenmediysen sola kaydır.'], ['Nasıl kart eklerim?', 'Kartlar sayfasındaki + düğmesine dokun.'], ['Why did the teacher wear sunglasses?', 'Because the students were so bright.']]
-    .forEach(([front, back], i) => db.cards.push({ id: uid() + i, front, back, note: '', deck: 'Başlangıç', star: false, created: Date.now() - i }));
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('Telefonda yer kalmadı. Yedek al.'); } renderStats(); }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 db.trash = db.trash.filter(c => Date.now() - (c.deletedAt || 0) < 30 * DAY);
-const deckOf = c => c.deck || 'Genel', decksOf = () => [...new Set([...db.cards.map(deckOf), ...(db.settings.lists || [])])].sort((a, b) => a.localeCompare(b, 'tr'));
+{ // the first versions came with three sample cards and a list called Genel: take them out
+  const sample = new Set(['Bana dokun', 'Nasıl kart eklerim?', 'Why did the teacher wear sunglasses?']), mine = c => !(c.deck === 'Başlangıç' && sample.has(c.front));
+  db.cards = db.cards.filter(mine); db.trash = db.trash.filter(mine);
+  if (!db.settings.plain) { db.cards.forEach(c => { if (c.deck === 'Genel') c.deck = ''; }); db.settings.lists = (db.settings.lists || []).filter(x => x !== 'Genel'); db.settings.plain = true; }
+  if (!db.cards.some(c => c.deck === 'Başlangıç')) db.settings.lists = (db.settings.lists || []).filter(x => x !== 'Başlangıç');
+  for (const k of ['opening', 'frontFirst']) delete db.settings[k];
+}
+const deckOf = c => c.deck || '', decksOf = () => [...new Set([...db.cards.map(deckOf), ...(db.settings.lists || [])])].filter(Boolean).sort((a, b) => a.localeCompare(b, 'tr'));
 const keepList = n => { if (typeof n === 'string' && n.trim()) db.settings.lists = [...new Set([...(db.settings.lists || []), n.trim()])]; }; // a list stays, also while it is empty
 const same = (a, b) => norm(a.front) === norm(b.front) && norm(a.back) === norm(b.back);
 
@@ -508,8 +491,8 @@ function fromDays(c) { // cards from the first version had a day to come back on
 }
 db.cards.forEach(fromDays); db.trash.forEach(fromDays); delete db.day; delete db.settings.perDay;
 const NO = 'Öğrenmediklerim', YES = 'Öğrendiklerim';
-const todo = () => [...shuffle(db.cards.filter(isNo)), ...db.cards.filter(isNew).sort((a, b) => a.created - b.created)];
-const pool = k => k === '__all' ? db.cards.slice() : k === '__no' ? db.cards.filter(isNo) : k === '__yes' ? db.cards.filter(isLearned) : k === '__star' ? db.cards.filter(c => c.star) : k.startsWith('d:') ? db.cards.filter(c => deckOf(c) === k.slice(2)) : todo();
+const pool = k => k === '__no' ? db.cards.filter(isNo) : k === '__yes' ? db.cards.filter(isLearned) : k.startsWith('d:') ? db.cards.filter(c => deckOf(c) === k.slice(2)) : db.cards.slice();
+const keyOf = f => f === 'Tümü' ? '__all' : f === NO ? '__no' : f === YES ? '__yes' : 'd:' + f;
 
 // ---------- small things ----------
 function toast(msg, action, fn) {
@@ -521,15 +504,7 @@ $$('.pop').forEach(b => { b.innerHTML = Cat(); b.onclick = () => { haptic(); wig
 const teachersDay = () => { const d = new Date(), k = (d.getMonth() + 1) + '-' + d.getDate(); return k === '11-24' || k === '10-5'; }; // 24 November in Türkiye, 5 October in the world
 function hello() { const h = new Date().getHours(); $('#hello').textContent = teachersDay() ? 'Öğretmenler Gününüz kutlu olsun!' : h < 5 ? 'İyi geceler, öğretmenim' : h < 12 ? 'Günaydın, öğretmenim' : h < 18 ? 'İyi günler, öğretmenim' : 'İyi akşamlar, öğretmenim'; }
 hello();
-function rain() {
-  const box = document.createElement('div'); box.className = 'confetti'; const cols = ['#ffc53d', '#3a68ea', '#6fbf5f', '#f26d6d', '#8fb8f0'];
-  for (let i = 0; i < 26; i++) {
-    const e = document.createElement('i'); e.style.left = Math.random() * 96 + 'vw'; e.style.background = cols[i % cols.length];
-    e.style.setProperty('--x', Math.random() * 160 - 80 + 'px'); e.style.setProperty('--r', Math.random() * 900 - 450 + 'deg');
-    e.style.animationDuration = 1.6 + Math.random() * 1.6 + 's'; e.style.animationDelay = Math.random() * .4 + 's'; box.append(e);
-  }
-  document.body.append(box); setTimeout(() => box.remove(), 4300);
-}
+
 
 // ---------- screens ----------
 const main = $('#main');
@@ -566,7 +541,7 @@ $('#instGo').onclick = async () => { if (!ask) return; const a = ask; ask = null
 showInstall();
 function openUp(id) { $$('.sheet').forEach(x => x.classList.toggle('on', '#' + x.id === id)); $('#sheetBg').classList.add('on'); $(id).scrollTop = 0; setTimeout(syncBack); }
 function closeSheet() { $$('.sheet').forEach(x => x.classList.remove('on')); $('#sheetBg').classList.remove('on'); document.activeElement && document.activeElement.blur(); setTimeout(syncBack); }
-$('#sheetBg').onclick = () => { const back = $('#opt').classList.contains('on'); closeSheet(); if (back) practice(); };
+$('#sheetBg').onclick = closeSheet;
 $$('.sheet').forEach(sh => { // pull a sheet down by its handle to close it
   const g = sh.querySelector('.grab'); let y0 = null; g.style.cssText = 'touch-action:none;box-sizing:content-box;background-clip:content-box;padding:10px 60px;margin:-10px auto 4px';
   g.onpointerdown = e => { y0 = e.clientY; g.setPointerCapture(e.pointerId); sh.style.transition = 'none'; };
@@ -578,22 +553,22 @@ $$('.sheet').forEach(sh => { // pull a sheet down by its handle to close it
 let filter = 'Tümü';
 function renderStats() {
   $('#sTotal').textContent = db.cards.length; $('#sDone').textContent = db.cards.filter(isLearned).length;
-  const n = todo().length, no = db.cards.filter(isNo).length, c = $('#cta'); c.hidden = !db.cards.length; c.classList.toggle('off', !n); c.firstElementChild.textContent = !n ? 'Hepsini öğrendin' : n === no ? `Öğrenmediğin ${no} kartı tekrar et` : `${n} kart çalış`;
+  const n = pool(keyOf(filter)).length, c = $('#cta'); c.hidden = !n; c.firstElementChild.textContent = `${n} kartı çalış`;
 }
-$('#cta').onclick = () => { haptic(); pickKey = '__today'; goTab('practice'); };
+$('#cta').onclick = () => { haptic(); pickKey = db.settings.pick = keyOf(filter); save(); goTab('practice'); };
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>', CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>';
 const sign = c => isNew(c) ? '' : `<span class="sign ${c.known ? 'g1' : 'g0'}" role="img" aria-label="${c.known ? 'Öğrendim' : 'Öğrenmedim'}">${c.known ? TICK : CROSS}</span>`;
-const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/></svg>';
+
 let shown = 60; // long lists are drawn in parts
 function renderList() {
-  const names = ['Tümü', NO, YES, '★ Yıldızlı', ...decksOf()]; if (!names.includes(filter)) filter = 'Tümü';
-  const of = n => n === 'Tümü' ? db.cards : n === NO ? db.cards.filter(isNo) : n === YES ? db.cards.filter(isLearned) : n === '★ Yıldızlı' ? db.cards.filter(c => c.star) : db.cards.filter(c => deckOf(c) === n);
+  const names = ['Tümü', NO, YES, ...decksOf()]; if (!names.includes(filter)) filter = 'Tümü'; renderStats();
+  const of = n => pool(keyOf(n));
   $('#chips').innerHTML = '<button class="chip new" data-new>+ Yeni liste</button>' + names.map(n => `<button class="chip ${n === filter ? 'on' : ''}" data-n="${esc(n)}">${esc(n)}<small>${of(n).length}</small></button>`).join('');
   const on = $('#chips .on'); $('#chips').scrollLeft = filter === 'Tümü' ? 0 : on.offsetLeft - $('#chips').offsetLeft - 110; // the chosen list stays in sight
   const q = norm($('#q').value.trim()); let cs = of(filter).slice().sort((a, b) => b.created - a.created); if (q) cs = cs.filter(c => norm([c.front, c.back, c.note].join(' ')).includes(q));
   openRow = null;
   if (!cs.length) { $('#list').innerHTML = !q && (db.settings.lists || []).includes(filter) ? '<div class="empty"><p>Bu liste boş.<br>Kart eklemek için <b>+</b> düğmesine dokun.</p></div>' : db.cards.length ? `<div class="empty"><p>${q ? 'Bir şey bulunamadı.' : filter === NO ? 'Öğrenmediğin kart yok.' : filter === YES ? 'Öğrendiğin kartlar burada toplanır.' : 'Burada kart yok.'}</p></div>` : `<div class="empty"><div class="big">${Cat()}</div><p>Henüz kart yok.<br>İlk kartın için <b>+</b> düğmesine dokun.</p></div>`; return; }
-  $('#list').innerHTML = cs.slice(0, shown).map(c => `<div class="sw" data-id="${esc(c.id)}"><div class="bins"><button data-act="star" tabindex="-1">${c.star ? 'Yıldızı al' : 'Yıldızla'}</button><button class="del" data-act="del" tabindex="-1">Sil</button></div><div class="item" data-act="open" role="button" tabindex="0"><div class="txt"><div class="fr">${esc(c.front)}${c.star ? '<i>★</i>' : ''}</div><div class="mean">${esc(c.back)}</div></div>${sign(c)}</div></div>`).join('') + (cs.length > shown ? `<button class="btn block soft" data-act="more">Daha fazla göster (${cs.length - shown})</button>` : '');
+  $('#list').innerHTML = cs.slice(0, shown).map(c => `<div class="sw" data-id="${esc(c.id)}"><div class="bins"><button class="del" data-act="del" tabindex="-1">Sil</button></div><div class="item" data-act="open" role="button" tabindex="0"><div class="txt"><div class="fr">${esc(c.front)}</div><div class="mean">${esc(c.back)}</div></div>${sign(c)}</div></div>`).join('') + (cs.length > shown ? `<button class="btn block soft" data-act="more">Daha fazla göster (${cs.length - shown})</button>` : '');
 }
 $('#chips').onclick = e => { const b = e.target.closest('.chip'); if (b && 'new' in b.dataset) { haptic(); return newList(); } if (b) { filter = b.dataset.n; shown = 60; haptic(); renderList(); } };
 $('#q').oninput = () => { shown = 60; renderList(); };
@@ -602,17 +577,17 @@ $('#list').onclick = e => {
   const el = e.target.closest('[data-act]'); if (openRow && !(el && el.closest('.bins'))) return closeRow(); if (!el) return;
   if (el.dataset.act === 'more') { shown += 100; return renderList(); }
   const row = el.closest('.sw'), c = db.cards.find(x => x.id === row.dataset.id); if (!c) return;
-  if (el.dataset.act === 'del') remove(c, row); else if (el.dataset.act === 'star') { c.star = !c.star; save(); haptic(); renderList(); } else openCard(c);
+  if (el.dataset.act === 'del') remove(c, row); else openCard(c);
 };
 $('#list').onkeydown = e => { if (e.key === 'Enter' && e.target.dataset.act === 'open') e.target.click(); };
 function openCard(c) {
   const line = (n, t) => t && t.trim() ? `<p class="k"><small>${n}</small>${esc(t)}</p>` : '';
-  const draw = () => $('#wBody').innerHTML = `<div class="wtop"><h2 class="k">${esc(c.front)}</h2><button class="icon ${c.star ? 'on' : ''}" data-w="star" aria-label="Yıldız">${STAR}</button></div>${line('Arka yüz', c.back)}${line('Not', c.note)}${line('Liste', deckOf(c))}<div class="know"><button class="gr g0 ${isNo(c) ? 'on' : ''}" data-w="no">${CROSS}Öğrenmedim</button><button class="gr g1 ${isLearned(c) ? 'on' : ''}" data-w="yes">${TICK}Öğrendim</button></div><div class="row" style="margin-top:8px"><button class="btn soft" style="flex:1" data-w="edit">Düzenle</button><button class="btn danger" style="flex:1;height:54px" data-w="del">Sil</button></div>`;
+  const draw = () => $('#wBody').innerHTML = `<div class="wtop"><h2 class="k">${esc(c.front)}</h2></div>${line('Arka yüz', c.back)}${line('Not', c.note)}${line('Liste', deckOf(c))}<div class="know"><button class="gr g0 ${isNo(c) ? 'on' : ''}" data-w="no">${CROSS}Öğrenmedim</button><button class="gr g1 ${isLearned(c) ? 'on' : ''}" data-w="yes">${TICK}Öğrendim</button></div><div class="row" style="margin-top:8px"><button class="btn soft" style="flex:1" data-w="edit">Düzenle</button><button class="btn danger" style="flex:1;height:54px" data-w="del">Sil</button></div>`;
   draw(); openUp('#card'); haptic();
   $('#wBody').onclick = e => {
     const b = e.target.closest('[data-w]'); if (!b) return; const a = b.dataset.w;
     if (a === 'edit') { closeSheet(); return openSheet(c); } if (a === 'del') { closeSheet(); return remove(c); }
-    if (a === 'star') c.star = !c.star; if (a === 'no' || a === 'yes') choose(c, a === 'yes');
+    if (a === 'no' || a === 'yes') choose(c, a === 'yes');
     save(); haptic(); draw(); renderList();
   };
 }
@@ -627,16 +602,16 @@ $('#mkOk').onclick = () => {
 // choose a list by touching it, or make a new one on the spot
 function listPicker(row, input) {
   let at = '';
-  const draw = n => { at = n; const all = decksOf(); if (!all.length) all.push('Genel'); if (at !== null && !all.includes(at)) at = all.includes('Genel') ? 'Genel' : all[0];
-    $(row).innerHTML = `<button type="button" class="chip new" data-new>+ Yeni liste</button>` + all.map(x => `<button type="button" class="chip ${x === at ? 'on' : ''}" data-n="${esc(x)}">${esc(x)}</button>`).join(''); $(input).hidden = at !== null; if (at !== null) $(input).value = ''; };
+  const draw = n => { at = n; const all = decksOf(); if (at !== null && !all.includes(at)) at = '';
+    $(row).innerHTML = `<button type="button" class="chip new" data-new>+ Yeni liste</button>` + (all.length ? ['', ...all] : []).map(x => `<button type="button" class="chip ${x === at ? 'on' : ''}" data-n="${esc(x)}">${esc(x) || 'Listesiz'}</button>`).join(''); $(input).hidden = at !== null; if (at !== null) $(input).value = ''; };
   $(row).onclick = e => { const b = e.target.closest('.chip'); if (!b) return; haptic(); const x = $(row).scrollLeft; if ('new' in b.dataset) { draw(null); $(input).focus(); } else { draw(b.dataset.n); $(row).scrollLeft = x; } };
   return { draw, value: () => at === null ? $(input).value.trim() : at };
 }
-const cardPick = listPicker('#eLists', '#eDeck'), bulkPick = listPicker('#bLists', '#bulkDeck');
+const cardPick = listPicker('#eLists', '#eDeck');
 let editing = null;
 function openSheet(c) {
   editing = c || null; $('#shTitle').textContent = c ? 'Kartı düzenle' : 'Yeni kart'; $('#eSave').textContent = c ? 'Kaydet' : 'Ekle';
-  $('#eFront').value = c ? c.front : ''; $('#eBack').value = c ? c.back : ''; $('#eNote').value = c ? c.note || '' : '';
+  $('#eFront').value = c ? c.front : ''; $('#eBack').value = c ? c.back : ''; $('#eNote').value = c ? c.note || '' : ''; $('#eNote').hidden = $('#nLab').hidden = !(c && c.note);
   cardPick.draw(c ? deckOf(c) : decksOf().includes(filter) ? filter : db.settings.lastDeck || ''); $('#eLists').scrollLeft = 0;
   $('#eDel').style.visibility = c ? 'visible' : 'hidden'; openUp('#sheet'); if (!c) $('#eFront').focus({ preventScroll: true });
 }
@@ -644,7 +619,7 @@ $('#fab').onclick = () => { haptic(); openSheet(null); };
 $('#eCancel').onclick = closeSheet;
 $('#eSave').onclick = () => {
   const data = { front: $('#eFront').value.trim(), back: $('#eBack').value.trim(), note: $('#eNote').value.trim(), deck: cardPick.value() };
-  if (!data.deck) return toast('Yeni listeye bir ad yaz');
+  if (!data.deck && !$('#eDeck').hidden) return toast('Yeni listeye bir ad yaz');
   if (!data.front || !data.back) return toast(data.front ? 'Arka yüzü de yaz' : 'Önce ön yüzü yaz');
   haptic(); db.settings.lastDeck = data.deck; keepList(data.deck);
   if (editing) { Object.assign(editing, data); save(); closeSheet(); renderList(); return toast('Kaydedildi'); }
@@ -659,12 +634,12 @@ function remove(c, row) {
   toast('Çöpe taşındı', 'Geri al', () => restore(c.id));
 }
 function restore(id) { const i = db.trash.findIndex(c => c.id === id); if (i < 0) return; const c = db.trash.splice(i, 1)[0]; delete c.deletedAt; if (!db.cards.some(x => x.id === id)) db.cards.push(c); save(); renderList(); renderMore(); toast('Geri geldi ✓'); }
-// swipe a row to the left: a little shows Star and Delete, far deletes
+// swipe a row to the left: a little shows Delete, far deletes
 let openRow = null, swiped = false;
 function closeRow() { if (!openRow) return; const r = openRow, it = r.querySelector('.item'); it.style.transition = 'transform .35s var(--ease)'; it.style.transform = ''; openRow = null; setTimeout(() => { if (openRow !== r) r.classList.remove('slide'); }, 350); }
 {
   const list = $('#list'), FAR = r => Math.max(210, r.offsetWidth * .62); let row = null, it, x0, y0, dx, base, moving, pid;
-  list.addEventListener('pointerdown', e => { const r = e.target.closest('.sw'); if (!r || e.target.closest('.bins')) return; if (openRow && openRow !== r) closeRow(); row = r; it = r.querySelector('.item'); x0 = e.clientX; y0 = e.clientY; dx = 0; moving = false; pid = e.pointerId; base = openRow === r ? -152 : 0; });
+  list.addEventListener('pointerdown', e => { const r = e.target.closest('.sw'); if (!r || e.target.closest('.bins')) return; if (openRow && openRow !== r) closeRow(); row = r; it = r.querySelector('.item'); x0 = e.clientX; y0 = e.clientY; dx = 0; moving = false; pid = e.pointerId; base = openRow === r ? -96 : 0; });
   list.addEventListener('pointermove', e => {
     if (!row || e.pointerId !== pid) return; const mx = e.clientX - x0, my = e.clientY - y0;
     if (!moving) { if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.3) { moving = true; row.classList.add('slide'); try { list.setPointerCapture(pid); } catch (_) {} it.style.transition = 'none'; } else { if (Math.abs(my) > 10) row = null; return; } }
@@ -674,31 +649,31 @@ function closeRow() { if (!openRow) return; const r = openRow, it = r.querySelec
     if (!row || e.pointerId !== pid) return; const r = row; row = null; if (!moving) return;
     swiped = true; setTimeout(() => swiped = false, 350); it.style.transition = 'transform .35s var(--ease)'; const c = db.cards.find(x => x.id === r.dataset.id);
     if (e.type === 'pointerup' && dx < -FAR(r) && c) { it.style.transform = 'translateX(-110%)'; openRow = null; remove(c, r); }
-    else if (dx < -60) { r.classList.remove('far'); it.style.transform = 'translateX(-152px)'; openRow = r; haptic(); }
+    else if (dx < -60) { r.classList.remove('far'); it.style.transform = 'translateX(-96px)'; openRow = r; haptic(); }
     else { openRow = r; closeRow(); }
   };
   list.addEventListener('pointerup', end); list.addEventListener('pointercancel', end);
 }
 
 // ---------- practice ----------
-let pickKey = db.settings.pick || '__today', mode = null, run = 0, queue = [], cur = null, total = 0, said = [], last = null;
-const frontFirst = () => db.settings.frontFirst !== false;
+let pickKey = db.settings.pick || '__all', mode = null, run = 0, queue = [], cur = null, total = 0, said = [], last = null;
+
 function stop() { run++; mode = null; cur = null; last = null; }
 function pane(n) { $('#p-cards').hidden = n !== 'cards'; $('#p-done').hidden = n !== 'done'; main.scrollTop = 0; }
 function renderPick() {
-  const opts = [['__today', 'Öğrenilecekler'], ['__no', NO], ['__yes', YES], ['__all', 'Tüm kartlar'], ['__star', '★ Yıldızlı'], ...decksOf().map(n => ['d:' + n, n])]; if (!opts.some(o => o[0] === pickKey)) pickKey = '__today';
-  $('#pList').textContent = opts.find(o => o[0] === pickKey)[1]; const n = todo().length; $('#pInfo').textContent = n ? `Öğrenilecek ${n} kart var` : 'Hepsini öğrendin';
+  const opts = [['__all', 'Tüm kartlar'], ['__no', NO], ['__yes', YES], ...decksOf().map(n => ['d:' + n, n])]; if (!opts.some(o => o[0] === pickKey)) pickKey = '__all';
+  $('#pList').textContent = opts.find(o => o[0] === pickKey)[1]; $('#pInfo').textContent = `${pool('__yes').length} öğrendim, ${pool('__no').length} öğrenmedim`;
   $('#pick').innerHTML = opts.map(([k, n]) => `<button class="lst ${k === pickKey ? 'on' : ''}" data-k="${esc(k)}"><span class="nm">${esc(n)}</span><span class="ct">${pool(k).length}</span><span class="rd"></span></button>`).join('');
-  $$('#side button').forEach(b => b.classList.toggle('on', (b.dataset.n === '1') === frontFirst()));
+
 }
 $('#pList').onclick = $('#dList').onclick = () => { haptic(); renderPick(); openUp('#opt'); };
-$('#pick').onclick = e => { const b = e.target.closest('.lst'); if (b) { pickKey = db.settings.pick = b.dataset.k; save(); haptic(); renderPick(); } };
-$('#side').onclick = e => { const b = e.target.closest('button'); if (b) { db.settings.frontFirst = b.dataset.n === '1'; save(); haptic(); renderPick(); } };
-$('#optOk').onclick = () => { haptic(); closeSheet(); practice(); };
+$('#pick').onclick = e => { const b = e.target.closest('.lst'); if (b) { pickKey = db.settings.pick = b.dataset.k; save(); haptic(); closeSheet(); practice(); } };
+
+
 function practice(some) { // some: only these cards, for going over the ones you missed
   stop(); renderPick(); const p = Array.isArray(some) ? some.filter(c => db.cards.includes(c)) : pool(pickKey);
-  if (!p.length) return db.cards.length ? done(pickKey === '__today' ? 'Harika!' : 'Burada kart yok', pickKey === '__today' ? 'Bütün kartları öğrendin.' : pickKey === '__no' ? 'Öğrenmediğin kart yok.' : pickKey === '__yes' ? 'Henüz öğrendim dediğin kart yok.' : 'Bu liste boş.', 'Tüm kartları çalış', () => { pickKey = '__all'; practice(); }) : done('Henüz kart yok', 'İlk kartını ekle, burada seni bekler.', 'Kart ekle', () => { goTab('cards'); openSheet(null); });
-  const rank = c => isNo(c) ? 0 : isNew(c) ? 1 : 2; queue = pickKey === '__today' ? p : shuffle(p).sort((a, b) => rank(a) - rank(b));
+  if (!p.length) return db.cards.length ? done('Burada kart yok', pickKey === '__no' ? 'Öğrenmediğin kart yok.' : pickKey === '__yes' ? 'Henüz öğrendim dediğin kart yok.' : 'Bu liste boş.', 'Tüm kartları çalış', () => { pickKey = '__all'; practice(); }) : done('Henüz kart yok', 'İlk kartını ekle, burada seni bekler.', 'Kart ekle', () => { goTab('cards'); openSheet(null); });
+  const rank = c => isNo(c) ? 0 : isNew(c) ? 1 : 2; queue = shuffle(p).sort((a, b) => rank(a) - rank(b));
   mode = 'cards'; total = queue.length; said = []; pane('cards'); next();
 }
 function next(c) {
@@ -706,8 +681,8 @@ function next(c) {
   if (!c) return finish(); cur = c;
   const f = $('#flash'), inn = f.querySelector('.in'); f.style.transition = 'none'; f.style.transform = f.style.opacity = ''; inn.style.transition = 'none'; f.classList.remove('flip', 'enter'); void f.offsetWidth; inn.style.transition = ''; f.classList.add('enter');
   $$('.stamp').forEach(s => s.style.opacity = 0);
-  const a = frontFirst(), put = (id, t) => { const e = $(id); e.textContent = t; e.className = 'big' + (t.length > 160 ? ' s' : t.length > 45 ? ' m' : ''); e.scrollTop = 0; };
-  put('#fFront', a ? c.front : c.back); put('#fBack', a ? c.back : c.front); $('#labF').textContent = deckOf(c); $('#labB').textContent = a ? 'Cevap' : 'Ön yüz'; $('#fEx').textContent = c.note || '';
+  const put = (id, t) => { const e = $(id); e.textContent = t; e.className = 'big' + (t.length > 160 ? ' s' : t.length > 45 ? ' m' : ''); e.scrollTop = 0; };
+  put('#fFront', c.front); put('#fBack', c.back); $('#labF').textContent = deckOf(c); $('#labB').textContent = 'Cevap'; $('#fEx').textContent = c.note || '';
   const left = queue.length + 1; $('#stage').className = 'stage' + (left < 2 ? ' l1' : left < 3 ? ' l2' : '');
   $('#cCount').textContent = `${left} kart kaldı`; $('#cBar').style.width = (total ? (total - Math.min(total, left)) / total * 100 : 0) + '%'; $('#undo').style.visibility = last ? 'visible' : 'hidden'; buttons();
 }
@@ -750,28 +725,24 @@ addEventListener('keydown', e => { // keyboard: space turns the card, 1 not lear
   if (!cur || $('.sheet.on') || e.metaKey || e.ctrlKey) return; const open = $('#flash').classList.contains('flip');
   if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); open ? grade(1) : flip(); } else if (open && /^[12]$/.test(e.key)) grade(e.key - 1);
 });
-const PEN = m => `<div class="pen"><svg viewBox="0 0 92 76"><path fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" d="M60 8C34 0 6 14 6 38C6 62 32 72 54 68C78 63 90 44 82 26C76 12 58 6 38 10"/><text x="45" y="50" text-anchor="middle" fill="currentColor" font-size="33" font-weight="600" font-family="Inter Tight,sans-serif">${m}</text></svg></div>`;
-function done(title, text, btn, act, mark) {
-  mode = 'done'; cur = null; $('#dEmoji').innerHTML = mark ? `<div class="mark">${Cat(1)}${PEN(mark)}</div>` : Cat(); $('#dTitle').textContent = title; $('#dText').textContent = text; $('#dAgain').textContent = btn; $('#dAgain').onclick = () => { haptic(); act(); }; pane('done'); setTimeout(() => wiggle($('#dEmoji')), 500);
+function done(title, text, btn, act) {
+  mode = 'done'; cur = null; $('#dEmoji').innerHTML = Cat(1); $('#dTitle').textContent = title; $('#dText').textContent = text; $('#dAgain').textContent = btn; $('#dAgain').onclick = () => { haptic(); act(); }; pane('done'); setTimeout(() => wiggle($('#dEmoji')), 500);
 }
 function finish() {
-  const no = said.filter(s => !s[1]).map(s => s[0]), yes = said.length - no.length, p = total ? yes / total : 0, mark = p >= .6 ? Math.round(p * 100) : 0, more = todo().length; renderPick(); // marked out of 100, as at school
-  const text = no.length ? `${total} karttan ${yes} tanesini öğrendin. ${no.length} kart Öğrenmediklerim listende bekliyor.` : `${total} kartın hepsini öğrendin.`;
-  done(p === 1 ? 'Harika!' : p >= .8 ? 'Çok iyi' : p >= .6 ? 'İyi' : 'Tur bitti', text, no.length ? `Öğrenmediğim ${no.length} kartı tekrar et` : more ? `Kalan ${more} kartı çalış` : 'Tüm kartları çalış', () => { if (no.length) return practice(no); pickKey = more ? '__today' : '__all'; practice(); }, mark);
-  if (p === 1) rain();
+  const no = said.filter(s => !s[1]).map(s => s[0]), yes = said.length - no.length, again = pool(pickKey).length; renderPick();
+  done(no.length ? 'Tur bitti' : 'Hepsini öğrendin', no.length ? `${yes} öğrendim, ${no.length} öğrenmedim.` : `${yes} kart Öğrendiklerim listesinde.`, no.length ? `Öğrenmediğim ${no.length} kartı tekrar et` : again ? 'Baştan çalış' : 'Kartlara dön', () => no.length ? practice(no) : again ? practice() : goTab('cards'));
 }
 
 // ---------- settings ----------
 function renderMore() {
   $$('#themeSet button').forEach(b => b.classList.toggle('on', b.dataset.t === (db.settings.theme || 'auto')));
-  $$('#openSet button').forEach(b => b.classList.toggle('on', (b.dataset.n === '1') === (db.settings.opening !== false)));
+
   $('#decks').innerHTML = decksOf().map(n => `<div class="tr-i" data-d="${esc(n)}"><div class="t"><b>${esc(n)}</b><small>${db.cards.filter(c => deckOf(c) === n).length + ' kart'}</small></div><button data-a="name">Adını değiştir</button><button data-a="del">Sil</button></div>`).join('') || '<p style="margin:0">Henüz liste yok.</p>';
   $('#trash').innerHTML = db.trash.slice(0, 100).map(c => `<div class="tr-i"><div class="t"><b>${esc(c.front.slice(0, 80))}</b><small>${esc(c.back.slice(0, 80))}</small></div><button data-id="${esc(c.id)}">Geri al</button></div>`).join('') || '<p style="margin:0;color:var(--muted);font-size:14px">Çöp kutusu boş.</p>'; $('#emptyTrash').hidden = !db.trash.length;
-  bulkPick.draw(bulkPick.value());
 }
 
 $('#themeSet').onclick = e => { const b = e.target.closest('button'); if (b) { db.settings.theme = b.dataset.t; save(); setTheme(); haptic(); renderMore(); } };
-$('#openSet').onclick = e => { const b = e.target.closest('button'); if (b) { db.settings.opening = b.dataset.n === '1'; save(); haptic(); renderMore(); } };
+
 $('#mkGo').onclick = () => { haptic(); newList(); };
 $('#decks').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const n = b.closest('[data-d]').dataset.d, mine = db.cards.filter(c => deckOf(c) === n);
@@ -786,7 +757,6 @@ function addAll(rows, deck) { // rows: [front, back, deck?]
   rows.forEach(([f, b, d], i) => { f = (f || '').trim(); b = (b || '').trim(); d = (d || '').trim() || deck; const k = key(f, b, d); if (!f || !b || have.has(k)) { skip++; return; } have.add(k); keepList(d); db.cards.push({ id: uid() + i, front: f, back: b, note: '', deck: d, star: false, created: now + i }); n++; });
   save(); renderMore(); toast(`${n} kart eklendi` + (skip ? `, ${skip} satır atlandı` : ''));
 }
-$('#bulkGo').onclick = () => { const t = $('#bulk').value; if (!t.trim()) return toast('Önce kartları yaz'); const deck = bulkPick.value(); if (!deck) return toast('Yeni listeye bir ad yaz'); addAll(t.split('\n').filter(l => l.trim()).map(l => { const m = /\s*(?:\t|=|;| - | – )\s*/.exec(l); return m ? [l.slice(0, m.index), l.slice(m.index + m[0].length)] : [l, '']; }), deck); $('#bulk').value = ''; bulkPick.draw(deck); };
 function table(text, sep) { // rows of a text file, quotes and line breaks inside quotes included
   const rows = []; let row = [], cell = '', q = false;
   for (let i = 0; i < text.length; i++) { const ch = text[i];

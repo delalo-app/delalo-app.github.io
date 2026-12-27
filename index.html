@@ -31,7 +31,7 @@ setTheme(); matchMedia('(prefers-color-scheme:dark)').addEventListener('change',
   --ink:#1c2540; --ink2:rgba(28,37,64,.8); --muted:#5f6a85; --line:rgba(28,37,64,.1);
   --acc:#3a68ea; --on:#fff; --acc-text:#2f59d0; --acc-soft:#e6edff;
   --ok:#24804a; --ok-soft:#e2f4e8; --no:#cf3b35; --no-soft:#fdeaea;
-  --nav:#fff; --s1:#e3e9f6; --s2:#d3dcef; --edge:rgba(28,37,64,.07); --hard:#9a5b00; --easy:#2f59d0; --pen:#dc3f38;
+  --nav:#fff; --s1:#e3e9f6; --s2:#d3dcef; --edge:rgba(28,37,64,.07); --pen:#dc3f38;
   --sky:#d8ecff; --hill:#8fd39a; --hi:#1c2540; --hi2:#2f59d0;
   --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; --serif:var(--sans);
   --jp:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
@@ -44,7 +44,7 @@ html[data-theme=dark]{
   --ink:#eef1f8; --ink2:rgba(238,241,248,.8); --muted:#9aa5bd; --line:rgba(255,255,255,.1);
   --acc:#8fb0ff; --on:#0e1a38; --acc-text:#8fb0ff; --acc-soft:#25314f;
   --ok:#7ccf98; --ok-soft:#1d3528; --no:#ff8f88; --no-soft:#3b2225;
-  --nav:#232a39; --s1:#1b212d; --s2:#171c26; --edge:rgba(255,255,255,.09); --hard:#f0bd62; --easy:#9dbaff; --pen:#ff8f88;
+  --nav:#232a39; --s1:#1b212d; --s2:#171c26; --edge:rgba(255,255,255,.09); --pen:#ff8f88;
   --sky:#18233f; --hill:#2c6a4d; --hi:#fff; --hi2:#a9c2ff;
 }
 @font-face{font-family:"Inter Tight";font-weight:400 600;font-display:swap;src:url(fonts/intertight-latin.woff2) format("woff2")}
@@ -123,7 +123,7 @@ textarea{resize:none}
 .item .txt{flex:1;min-width:0}
 .item .fr{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.25;overflow-wrap:break-word}.item .fr i{font-style:normal;color:#e09b00;font-size:14px;margin-left:6px}
 .item .mean{color:var(--muted);font-size:15.5px;line-height:1.3;margin-top:2px;overflow-wrap:break-word}.item .mean+.mean{opacity:.8}
-.dots{display:flex;gap:3px;flex:none}.dots i{width:7px;height:7px;border-radius:50%;background:var(--card2)}.dots .f{background:var(--acc)}
+
 .face .means{display:flex;flex-direction:column;gap:10px;align-items:center}
 .face .means .m{font-size:clamp(24px,7vw,32px);line-height:1.15}
 .face .means .m small{display:block;font-size:13px;letter-spacing:0;color:var(--muted);margin-bottom:2px}
@@ -165,7 +165,7 @@ textarea{resize:none}
 .lst.on .rd{background:var(--acc);box-shadow:none}
 .lst.on .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--on)}
 .ttl{display:flex;align-items:center;justify-content:space-between;gap:10px}.ttl .hero{min-width:0}
-.lbtn{border:0;background:var(--bg2);border-radius:999px;min-height:44px;padding:0 16px;font-weight:600;font-size:15px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbtn:active{transform:scale(.96)}.lbtn::after{content:"";display:inline-block;width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 1px 3px 9px}
+.lbtn{border:0;background:var(--bg2);border-radius:999px;min-height:44px;padding:0 16px;font-weight:600;font-size:15px;max-width:66%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbtn:active{transform:scale(.96)}.lbtn::after{content:"";display:inline-block;width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 1px 3px 9px}
 #pMode{margin:10px 0 4px}
 .cnt{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--muted);font-size:15px}.cnt .icon{margin-right:-10px}
 
@@ -281,10 +281,11 @@ body[data-tab=cards] nav{right:88px}
 .face .big.m{font-size:clamp(22px,6vw,28px);line-height:1.2;letter-spacing:-.02em}.face .big.s{font-size:17px;line-height:1.4;letter-spacing:0;font-weight:400}
 .face .sub{max-height:30%;overflow:hidden}
 .item .fr,.item .mean{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.item .dots{margin-right:14px}
+.sign{flex:none;width:26px;height:26px;margin-right:12px;border-radius:50%;display:grid;place-items:center}.sign svg{width:15px;height:15px}.sign.g1{background:var(--ok-soft)}.sign.g0{background:var(--no-soft)}
 .grade{gap:8px;min-height:64px}.grade .btn{width:100%;height:64px;border-radius:999px}
-.grade button.gr{flex:1;width:auto;height:64px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:15.5px;gap:1px}
-.gr small{font-weight:400;font-size:12.5px;color:var(--muted)}.gr.easy{color:var(--easy)}.gr.hard{color:var(--hard)}
+.grade button.gr{flex:1;width:auto;height:64px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:16px;gap:2px}.grade button.g0{background:var(--no-soft)}.grade button.g1{background:var(--ok-soft)}.gr svg{width:20px!important;height:20px!important}
+.know{display:flex;gap:8px;margin:4px 0 8px}.know .gr{flex:1;height:56px;border:0;border-radius:18px;background:var(--bg2);display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:15.5px}.know .g0.on{background:var(--no-soft);box-shadow:inset 0 0 0 2px var(--no)}.know .g1.on{background:var(--ok-soft);box-shadow:inset 0 0 0 2px var(--ok)}
+
 .hd .cat{width:36px;height:36px}.done .big>.cat,.empty .big .cat{width:112px;height:112px;margin:4px auto 0}
 .done .big .cat svg,.empty .big .cat svg{width:100%;height:100%}
 
@@ -364,12 +365,12 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
 
   <section class="screen" id="s-practice" data-title="Çalış" hidden>
     <div class="hd"><button class="pop" aria-label="Kedi"></button><p><span id="pInfo"></span></p><button class="icon" data-more aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button></div>
-    <div class="ttl"><h1 class="hero">Çalış</h1><button class="lbtn" id="pList">Bugün</button></div>
+    <div class="ttl"><h1 class="hero">Çalış</h1><button class="lbtn" id="pList">Öğrenilecekler</button></div>
     <div id="p-cards">
       <div class="cnt"><span id="cCount"></span><button class="icon" id="undo" aria-label="Son cevabı geri al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div>
       <div class="prog"><i id="cBar"></i></div>
       <div class="stage" id="stage"><div class="flash" id="flash">
-        <div class="stamp yes">Bildim</div><div class="stamp no">Tekrar</div>
+        <div class="stamp yes">Öğrendim</div><div class="stamp no">Öğrenmedim</div>
         <div class="in">
           <div class="face front"><span class="lab" id="labF"></span><div class="big" id="fFront"></div><div class="hint">Çevirmek için dokun</div></div>
           <div class="face back"><span class="lab" id="labB"></span><div class="big" id="fBack"></div><div class="sub" id="fEx"></div></div>
@@ -390,11 +391,6 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
     <h3 class="rv">Görünüm</h3>
     <div class="box rv"><div class="seg3" id="themeSet"><button data-t="auto">Otomatik</button><button data-t="light">Açık</button><button data-t="dark">Koyu</button></div>
       <p style="margin:12px 0 0;font-size:13.5px;color:var(--muted)">Otomatik: telefon koyu moddaysa koyu, değilse açık açılır.</p></div>
-    <h3 class="rv">Çalışma</h3>
-    <div class="box rv">
-      <p>Günde kaç yeni kart gelsin? Bildiğin kartlar günü gelince kendiliğinden geri gelir.</p>
-      <div class="seg3" id="perDay"><button data-n="10">10</button><button data-n="20">20</button><button data-n="50">50</button><button data-n="9999">Hepsi</button></div>
-    </div>
     <h3 class="rv">Toplu ekle</h3>
     <div class="box rv">
       <p>Her satıra bir kart: <b>ön = arka</b></p>
@@ -479,23 +475,22 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
 <script>
 /* Kartlar */
 (() => {
-const KEY = 'kartlar.v1', MIN = 60000, DAY = 86400000;
+const KEY = 'kartlar.v1', DAY = 86400000;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const haptic = () => navigator.vibrate && navigator.vibrate(12);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const norm = s => (s || '').toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const midnight = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime(); };
 
-// ---------- data. A card: front, back, note, deck, star, created, and its schedule: due (time), ivl (days, 0 = still learning), step, ease ----------
+// ---------- data. A card: front, back, note, deck, star, created, known (1 learned, 0 not learned) and at (when you said so) ----------
 let db = load();
-function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.cards)) return Object.assign({ trash: [], settings: {}, day: {} }, d); } catch (e) {} return null; }
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.cards)) return Object.assign({ trash: [], settings: {} }, d); } catch (e) {} return null; }
 if (!db) {
   // unreadable data is put aside, never thrown away
   const old = localStorage.getItem(KEY); if (old) localStorage.setItem(KEY + '.broken', old);
-  db = { cards: [], trash: [], settings: {}, day: {} };
-  [['Bana dokun', 'Burası cevap yüzü. Bildiysen sağa, bilemediysen sola kaydır.'], ['Nasıl kart eklerim?', 'Kartlar sayfasındaki + düğmesine dokun.'], ['Why did the teacher wear sunglasses?', 'Because the students were so bright.']]
+  db = { cards: [], trash: [], settings: {} };
+  [['Bana dokun', 'Burası cevap yüzü. Öğrendiysen sağa, öğrenmediysen sola kaydır.'], ['Nasıl kart eklerim?', 'Kartlar sayfasındaki + düğmesine dokun.'], ['Why did the teacher wear sunglasses?', 'Because the students were so bright.']]
     .forEach(([front, back], i) => db.cards.push({ id: uid() + i, front, back, note: '', deck: 'Başlangıç', star: false, created: Date.now() - i }));
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('Telefonda yer kalmadı. Yedek al.'); } renderStats(); }
@@ -505,31 +500,16 @@ const deckOf = c => c.deck || 'Genel', decksOf = () => [...new Set([...db.cards.
 const keepList = n => { if (typeof n === 'string' && n.trim()) db.settings.lists = [...new Set([...(db.settings.lists || []), n.trim()])]; }; // a list stays, also while it is empty
 const same = (a, b) => norm(a.front) === norm(b.front) && norm(a.back) === norm(b.back);
 
-// ---------- the schedule, as in Anki: new cards come twice on the first day, then after longer and longer gaps ----------
-const isNew = c => !c.due, isDue = c => !!c.due && c.due <= Date.now() + (c.ivl ? 0 : 20 * MIN), isLearned = c => (c.ivl || 0) >= 21;
-const perDay = () => db.settings.perDay || 20;
-function today() { const k = midnight(0); if (db.day.k !== k) db.day = { k, n: 0, r: 0 }; return db.day; }
-const newLeft = () => Math.max(0, perDay() - today().n);
-function plan(c, g) { // g: 0 Again, 1 Hard, 2 Good, 3 Easy
-  const ease = c.ease || 2.5, days = (ivl, e = ease) => ({ ivl: Math.min(3650, ivl), ease: Math.max(1.3, e), step: 0 }), mins = (m, step, e = ease) => ({ ivl: 0, mins: m, step, ease: Math.max(1.3, e) });
-  if (!c.ivl) return g === 0 ? mins(1, 0) : g === 1 ? mins(6, c.step || 0) : g === 3 ? days(4) : c.step ? days(1) : mins(10, 1);
-  const hard = Math.max(c.ivl + 1, Math.round(c.ivl * 1.2)), good = Math.max(hard + 1, Math.round(c.ivl * ease));
-  return g === 0 ? mins(10, 1, ease - .2) : g === 1 ? days(hard, ease - .15) : g === 2 ? days(good) : days(Math.max(good + 1, Math.round(c.ivl * ease * 1.3)), ease + .15);
+// ---------- learned or not: known is 1, 0, or missing while the card is new. Only your own answer changes it ----------
+const isNew = c => c.known === undefined, isNo = c => c.known === 0, isLearned = c => c.known === 1;
+function choose(c, on) { c.known = on ? 1 : 0; c.at = Date.now(); }
+function fromDays(c) { // cards from the first version had a day to come back on; keep what they say
+  if (c.known === undefined && c.due) c.known = c.ivl ? 1 : 0; for (const k of ['due', 'ivl', 'step', 'ease']) delete c[k]; return c;
 }
-const gap = p => p.ivl ? (p.ivl < 30 ? p.ivl + ' gün' : p.ivl < 365 ? Math.round(p.ivl / 30) + ' ay' : (p.ivl / 365).toFixed(1).replace('.0', '') + ' yıl') : p.mins + ' dk';
-function answer(c, g) {
-  const t = today(); t.r++;
-  if (!isNew(c) && !isDue(c) && g > 0) return; // extra practice before its day changes nothing
-  if (isNew(c)) t.n++;
-  const p = plan(c, g); c.ivl = p.ivl; c.step = p.step; c.ease = p.ease; c.due = p.ivl ? midnight(p.ivl) : Date.now() + p.mins * MIN;
-}
-const pool = k => k === '__all' ? db.cards.slice() : k === '__star' ? db.cards.filter(c => c.star) : k.startsWith('d:') ? db.cards.filter(c => deckOf(c) === k.slice(2)) : dueNow();
-const dueNow = () => [...shuffle(db.cards.filter(isDue)), ...db.cards.filter(isNew).sort((a, b) => a.created - b.created).slice(0, newLeft())];
-function nextLook() {
-  const ds = db.cards.filter(c => !isNew(c)).map(c => c.due), fresh = db.cards.some(isNew); if (!ds.length && !fresh) return '';
-  let first = ds.length ? Math.min(...ds) : Infinity; if (fresh) first = Math.min(first, midnight(1));
-  const d = Math.max(0, Math.floor((first - midnight(0)) / DAY + .05)); return d <= 0 ? 'Bugün biraz sonra yine var.' : d === 1 ? 'Yarın devam.' : `Sıradaki kartlar ${d} gün sonra.`;
-}
+db.cards.forEach(fromDays); db.trash.forEach(fromDays); delete db.day; delete db.settings.perDay;
+const NO = 'Öğrenmediklerim', YES = 'Öğrendiklerim';
+const todo = () => [...shuffle(db.cards.filter(isNo)), ...db.cards.filter(isNew).sort((a, b) => a.created - b.created)];
+const pool = k => k === '__all' ? db.cards.slice() : k === '__no' ? db.cards.filter(isNo) : k === '__yes' ? db.cards.filter(isLearned) : k === '__star' ? db.cards.filter(c => c.star) : k.startsWith('d:') ? db.cards.filter(c => deckOf(c) === k.slice(2)) : todo();
 
 // ---------- small things ----------
 function toast(msg, action, fn) {
@@ -598,21 +578,22 @@ $$('.sheet').forEach(sh => { // pull a sheet down by its handle to close it
 let filter = 'Tümü';
 function renderStats() {
   $('#sTotal').textContent = db.cards.length; $('#sDone').textContent = db.cards.filter(isLearned).length;
-  const n = dueNow().length, c = $('#cta'); c.hidden = !db.cards.length; c.classList.toggle('off', !n); c.firstElementChild.textContent = n ? `Bugün ${n} kart çalış` : 'Bugünlük bitti. ' + nextLook();
+  const n = todo().length, no = db.cards.filter(isNo).length, c = $('#cta'); c.hidden = !db.cards.length; c.classList.toggle('off', !n); c.firstElementChild.textContent = !n ? 'Hepsini öğrendin' : n === no ? `Öğrenmediğin ${no} kartı tekrar et` : `${n} kart çalış`;
 }
 $('#cta').onclick = () => { haptic(); pickKey = '__today'; goTab('practice'); };
-const dots = c => { const l = c.ivl >= 21 ? 3 : c.ivl >= 7 ? 2 : c.ivl ? 1 : 0; return `<span class="dots" role="img" aria-label="3 üzerinden ${l}">${[0, 1, 2].map(i => `<i class="${i < l ? 'f' : ''}"></i>`).join('')}</span>`; };
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>', CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>';
+const sign = c => isNew(c) ? '' : `<span class="sign ${c.known ? 'g1' : 'g0'}" role="img" aria-label="${c.known ? 'Öğrendim' : 'Öğrenmedim'}">${c.known ? TICK : CROSS}</span>`;
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/></svg>';
 let shown = 60; // long lists are drawn in parts
 function renderList() {
-  const names = ['Tümü', '★ Yıldızlı', ...decksOf()]; if (!names.includes(filter)) filter = 'Tümü';
-  const of = n => n === 'Tümü' ? db.cards : n === '★ Yıldızlı' ? db.cards.filter(c => c.star) : db.cards.filter(c => deckOf(c) === n);
+  const names = ['Tümü', NO, YES, '★ Yıldızlı', ...decksOf()]; if (!names.includes(filter)) filter = 'Tümü';
+  const of = n => n === 'Tümü' ? db.cards : n === NO ? db.cards.filter(isNo) : n === YES ? db.cards.filter(isLearned) : n === '★ Yıldızlı' ? db.cards.filter(c => c.star) : db.cards.filter(c => deckOf(c) === n);
   $('#chips').innerHTML = '<button class="chip new" data-new>+ Yeni liste</button>' + names.map(n => `<button class="chip ${n === filter ? 'on' : ''}" data-n="${esc(n)}">${esc(n)}<small>${of(n).length}</small></button>`).join('');
   const on = $('#chips .on'); $('#chips').scrollLeft = filter === 'Tümü' ? 0 : on.offsetLeft - $('#chips').offsetLeft - 110; // the chosen list stays in sight
   const q = norm($('#q').value.trim()); let cs = of(filter).slice().sort((a, b) => b.created - a.created); if (q) cs = cs.filter(c => norm([c.front, c.back, c.note].join(' ')).includes(q));
   openRow = null;
-  if (!cs.length) { $('#list').innerHTML = !q && (db.settings.lists || []).includes(filter) ? '<div class="empty"><p>Bu liste boş.<br>Kart eklemek için <b>+</b> düğmesine dokun.</p></div>' : db.cards.length ? '<div class="empty"><p>Bir şey bulunamadı.</p></div>' : `<div class="empty"><div class="big">${Cat()}</div><p>Henüz kart yok.<br>İlk kartın için <b>+</b> düğmesine dokun.</p></div>`; return; }
-  $('#list').innerHTML = cs.slice(0, shown).map(c => `<div class="sw" data-id="${esc(c.id)}"><div class="bins"><button data-act="star" tabindex="-1">${c.star ? 'Yıldızı al' : 'Yıldızla'}</button><button class="del" data-act="del" tabindex="-1">Sil</button></div><div class="item" data-act="open" role="button" tabindex="0"><div class="txt"><div class="fr">${esc(c.front)}${c.star ? '<i>★</i>' : ''}</div><div class="mean">${esc(c.back)}</div></div>${dots(c)}</div></div>`).join('') + (cs.length > shown ? `<button class="btn block soft" data-act="more">Daha fazla göster (${cs.length - shown})</button>` : '');
+  if (!cs.length) { $('#list').innerHTML = !q && (db.settings.lists || []).includes(filter) ? '<div class="empty"><p>Bu liste boş.<br>Kart eklemek için <b>+</b> düğmesine dokun.</p></div>' : db.cards.length ? `<div class="empty"><p>${q ? 'Bir şey bulunamadı.' : filter === NO ? 'Öğrenmediğin kart yok.' : filter === YES ? 'Öğrendiğin kartlar burada toplanır.' : 'Burada kart yok.'}</p></div>` : `<div class="empty"><div class="big">${Cat()}</div><p>Henüz kart yok.<br>İlk kartın için <b>+</b> düğmesine dokun.</p></div>`; return; }
+  $('#list').innerHTML = cs.slice(0, shown).map(c => `<div class="sw" data-id="${esc(c.id)}"><div class="bins"><button data-act="star" tabindex="-1">${c.star ? 'Yıldızı al' : 'Yıldızla'}</button><button class="del" data-act="del" tabindex="-1">Sil</button></div><div class="item" data-act="open" role="button" tabindex="0"><div class="txt"><div class="fr">${esc(c.front)}${c.star ? '<i>★</i>' : ''}</div><div class="mean">${esc(c.back)}</div></div>${sign(c)}</div></div>`).join('') + (cs.length > shown ? `<button class="btn block soft" data-act="more">Daha fazla göster (${cs.length - shown})</button>` : '');
 }
 $('#chips').onclick = e => { const b = e.target.closest('.chip'); if (b && 'new' in b.dataset) { haptic(); return newList(); } if (b) { filter = b.dataset.n; shown = 60; haptic(); renderList(); } };
 $('#q').oninput = () => { shown = 60; renderList(); };
@@ -626,12 +607,12 @@ $('#list').onclick = e => {
 $('#list').onkeydown = e => { if (e.key === 'Enter' && e.target.dataset.act === 'open') e.target.click(); };
 function openCard(c) {
   const line = (n, t) => t && t.trim() ? `<p class="k"><small>${n}</small>${esc(t)}</p>` : '';
-  const draw = () => $('#wBody').innerHTML = `<div class="wtop"><h2 class="k">${esc(c.front)}</h2><button class="icon ${c.star ? 'on' : ''}" data-w="star" aria-label="Yıldız">${STAR}</button></div>${line('Arka yüz', c.back)}${line('Not', c.note)}${line('Liste', deckOf(c))}${line('Sıradaki tekrar', isNew(c) ? 'Yeni kart' : c.due <= Date.now() ? 'Şimdi' : !c.ivl ? 'Bugün' : new Date(c.due).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }))}<button class="btn block soft" data-w="reset" ${isNew(c) ? 'hidden' : ''}>Bu karta baştan başla</button><div class="row" style="margin-top:8px"><button class="btn soft" style="flex:1" data-w="edit">Düzenle</button><button class="btn danger" style="flex:1;height:54px" data-w="del">Sil</button></div>`;
+  const draw = () => $('#wBody').innerHTML = `<div class="wtop"><h2 class="k">${esc(c.front)}</h2><button class="icon ${c.star ? 'on' : ''}" data-w="star" aria-label="Yıldız">${STAR}</button></div>${line('Arka yüz', c.back)}${line('Not', c.note)}${line('Liste', deckOf(c))}<div class="know"><button class="gr g0 ${isNo(c) ? 'on' : ''}" data-w="no">${CROSS}Öğrenmedim</button><button class="gr g1 ${isLearned(c) ? 'on' : ''}" data-w="yes">${TICK}Öğrendim</button></div><div class="row" style="margin-top:8px"><button class="btn soft" style="flex:1" data-w="edit">Düzenle</button><button class="btn danger" style="flex:1;height:54px" data-w="del">Sil</button></div>`;
   draw(); openUp('#card'); haptic();
   $('#wBody').onclick = e => {
     const b = e.target.closest('[data-w]'); if (!b) return; const a = b.dataset.w;
     if (a === 'edit') { closeSheet(); return openSheet(c); } if (a === 'del') { closeSheet(); return remove(c); }
-    if (a === 'star') c.star = !c.star; if (a === 'reset') { delete c.due; delete c.ivl; delete c.step; delete c.ease; }
+    if (a === 'star') c.star = !c.star; if (a === 'no' || a === 'yes') choose(c, a === 'yes');
     save(); haptic(); draw(); renderList();
   };
 }
@@ -656,7 +637,7 @@ let editing = null;
 function openSheet(c) {
   editing = c || null; $('#shTitle').textContent = c ? 'Kartı düzenle' : 'Yeni kart'; $('#eSave').textContent = c ? 'Kaydet' : 'Ekle';
   $('#eFront').value = c ? c.front : ''; $('#eBack').value = c ? c.back : ''; $('#eNote').value = c ? c.note || '' : '';
-  cardPick.draw(c ? deckOf(c) : filter !== 'Tümü' && filter !== '★ Yıldızlı' ? filter : db.settings.lastDeck || ''); $('#eLists').scrollLeft = 0;
+  cardPick.draw(c ? deckOf(c) : decksOf().includes(filter) ? filter : db.settings.lastDeck || ''); $('#eLists').scrollLeft = 0;
   $('#eDel').style.visibility = c ? 'visible' : 'hidden'; openUp('#sheet'); if (!c) $('#eFront').focus({ preventScroll: true });
 }
 $('#fab').onclick = () => { haptic(); openSheet(null); };
@@ -700,13 +681,13 @@ function closeRow() { if (!openRow) return; const r = openRow, it = r.querySelec
 }
 
 // ---------- practice ----------
-let pickKey = db.settings.pick || '__today', mode = null, run = 0, queue = [], wait = [], cur = null, total = 0, seen = 0, first = 0, tried = new Set(), last = null;
+let pickKey = db.settings.pick || '__today', mode = null, run = 0, queue = [], cur = null, total = 0, said = [], last = null;
 const frontFirst = () => db.settings.frontFirst !== false;
 function stop() { run++; mode = null; cur = null; last = null; }
 function pane(n) { $('#p-cards').hidden = n !== 'cards'; $('#p-done').hidden = n !== 'done'; main.scrollTop = 0; }
 function renderPick() {
-  const opts = [['__today', 'Bugün'], ['__all', 'Tüm kartlar'], ['__star', '★ Yıldızlı'], ...decksOf().map(n => ['d:' + n, n])]; if (!opts.some(o => o[0] === pickKey)) pickKey = '__today';
-  $('#pList').textContent = opts.find(o => o[0] === pickKey)[1]; const n = dueNow().length; $('#pInfo').textContent = n ? `Bugün ${n} kart var` : 'Bugünlük kart kalmadı';
+  const opts = [['__today', 'Öğrenilecekler'], ['__no', NO], ['__yes', YES], ['__all', 'Tüm kartlar'], ['__star', '★ Yıldızlı'], ...decksOf().map(n => ['d:' + n, n])]; if (!opts.some(o => o[0] === pickKey)) pickKey = '__today';
+  $('#pList').textContent = opts.find(o => o[0] === pickKey)[1]; const n = todo().length; $('#pInfo').textContent = n ? `Öğrenilecek ${n} kart var` : 'Hepsini öğrendin';
   $('#pick').innerHTML = opts.map(([k, n]) => `<button class="lst ${k === pickKey ? 'on' : ''}" data-k="${esc(k)}"><span class="nm">${esc(n)}</span><span class="ct">${pool(k).length}</span><span class="rd"></span></button>`).join('');
   $$('#side button').forEach(b => b.classList.toggle('on', (b.dataset.n === '1') === frontFirst()));
 }
@@ -714,39 +695,39 @@ $('#pList').onclick = $('#dList').onclick = () => { haptic(); renderPick(); open
 $('#pick').onclick = e => { const b = e.target.closest('.lst'); if (b) { pickKey = db.settings.pick = b.dataset.k; save(); haptic(); renderPick(); } };
 $('#side').onclick = e => { const b = e.target.closest('button'); if (b) { db.settings.frontFirst = b.dataset.n === '1'; save(); haptic(); renderPick(); } };
 $('#optOk').onclick = () => { haptic(); closeSheet(); practice(); };
-function practice() {
-  stop(); renderPick(); const p = pool(pickKey);
-  if (!p.length) return db.cards.length ? done('Hepsi bitti', pickKey === '__today' ? 'Bugünlük bitti. ' + nextLook() : 'Bu liste boş.', 'Tüm kartları çalış', () => { pickKey = '__all'; practice(); }) : done('Henüz kart yok', 'İlk kartını ekle, burada seni bekler.', 'Kart ekle', () => { goTab('cards'); openSheet(null); });
-  const rank = c => isDue(c) ? 0 : isNew(c) ? 1 : 2; queue = pickKey === '__today' ? p : shuffle(p).sort((a, b) => rank(a) - rank(b));
-  mode = 'cards'; wait = []; total = queue.length; seen = first = 0; tried = new Set(); pane('cards'); next();
+function practice(some) { // some: only these cards, for going over the ones you missed
+  stop(); renderPick(); const p = Array.isArray(some) ? some.filter(c => db.cards.includes(c)) : pool(pickKey);
+  if (!p.length) return db.cards.length ? done(pickKey === '__today' ? 'Harika!' : 'Burada kart yok', pickKey === '__today' ? 'Bütün kartları öğrendin.' : pickKey === '__no' ? 'Öğrenmediğin kart yok.' : pickKey === '__yes' ? 'Henüz öğrendim dediğin kart yok.' : 'Bu liste boş.', 'Tüm kartları çalış', () => { pickKey = '__all'; practice(); }) : done('Henüz kart yok', 'İlk kartını ekle, burada seni bekler.', 'Kart ekle', () => { goTab('cards'); openSheet(null); });
+  const rank = c => isNo(c) ? 0 : isNew(c) ? 1 : 2; queue = pickKey === '__today' ? p : shuffle(p).sort((a, b) => rank(a) - rank(b));
+  mode = 'cards'; total = queue.length; said = []; pane('cards'); next();
 }
-function next(c) { // cards still being learned come back when their minutes are up, or right away when nothing else is left
-  if (!c) { wait.sort((a, b) => a.due - b.due); c = wait.length && (wait[0].due <= Date.now() || !queue.length) ? wait.shift() : queue.shift(); }
+function next(c) {
+  if (!c) c = queue.shift();
   if (!c) return finish(); cur = c;
   const f = $('#flash'), inn = f.querySelector('.in'); f.style.transition = 'none'; f.style.transform = f.style.opacity = ''; inn.style.transition = 'none'; f.classList.remove('flip', 'enter'); void f.offsetWidth; inn.style.transition = ''; f.classList.add('enter');
   $$('.stamp').forEach(s => s.style.opacity = 0);
   const a = frontFirst(), put = (id, t) => { const e = $(id); e.textContent = t; e.className = 'big' + (t.length > 160 ? ' s' : t.length > 45 ? ' m' : ''); e.scrollTop = 0; };
   put('#fFront', a ? c.front : c.back); put('#fBack', a ? c.back : c.front); $('#labF').textContent = deckOf(c); $('#labB').textContent = a ? 'Cevap' : 'Ön yüz'; $('#fEx').textContent = c.note || '';
-  const left = queue.length + wait.length + 1; $('#stage').className = 'stage' + (left < 2 ? ' l1' : left < 3 ? ' l2' : '');
+  const left = queue.length + 1; $('#stage').className = 'stage' + (left < 2 ? ' l1' : left < 3 ? ' l2' : '');
   $('#cCount').textContent = `${left} kart kaldı`; $('#cBar').style.width = (total ? (total - Math.min(total, left)) / total * 100 : 0) + '%'; $('#undo').style.visibility = last ? 'visible' : 'hidden'; buttons();
 }
 function buttons() {
-  const open = $('#flash').classList.contains('flip'), extra = cur && !isNew(cur) && !isDue(cur);
-  $('#grade').innerHTML = !open ? '<button class="btn block soft" data-g="flip">Cevabı göster</button>' : [['Tekrar', 'g0'], ['Zor', 'hard'], ['İyi', 'g1'], ['Kolay', 'easy']].map(([n, k], g) => `<button class="gr ${k}" data-g="${g}">${n}<small>${extra && g ? 'aynı kalır' : gap(plan(cur, g))}</small></button>`).join('');
+  const open = $('#flash').classList.contains('flip');
+  $('#grade').innerHTML = !open ? '<button class="btn block soft" data-g="flip">Cevabı göster</button>' : `<button class="gr g0" data-g="0">${CROSS}Öğrenmedim</button><button class="gr g1" data-g="1">${TICK}Öğrendim</button>`;
 }
 function flip() { if (!cur) return; $('#flash').classList.toggle('flip'); buttons(); haptic(); }
 function grade(g) {
   if (!cur || mode !== 'cards') return; const c = cur; cur = null; haptic();
-  last = { c, was: { ...c }, day: { ...today() }, queue: queue.slice(), wait: wait.slice(), seen, first, tried: new Set(tried) };
-  if (!tried.has(c.id)) { tried.add(c.id); if (g > 0) first++; } seen++;
-  answer(c, g); if (!c.ivl) wait.push(c); save();
+  last = { c, was: { ...c }, queue: queue.slice(), said: said.slice() };
+  said.push([c, g]);
+  choose(c, g); save();
   const f = $('#flash'), d = g ? 1 : -1; $(g ? '.stamp.yes' : '.stamp.no').style.opacity = 1; f.classList.remove('enter'); f.style.transition = 'transform .4s var(--ease), opacity .35s'; f.style.transform = `translateX(${d * 130}%) rotate(${d * 18}deg)`; f.style.opacity = 0;
   const r = run; setTimeout(() => { if (mode === 'cards' && r === run) next(); }, 300);
 }
 $('#undo').onclick = () => {
   if (!last || !cur) return; const l = last; last = null; haptic();
-  for (const k of ['due', 'ivl', 'step', 'ease']) if (k in l.was) l.c[k] = l.was[k]; else delete l.c[k];
-  db.day = l.day; ({ queue, wait, seen, first, tried } = l); save(); next(l.c);
+  for (const k of ['known', 'at']) if (k in l.was) l.c[k] = l.was[k]; else delete l.c[k];
+  ({ queue, said } = l); save(); next(l.c);
 };
 $('#grade').onclick = e => { const b = e.target.closest('[data-g]'); if (b) b.dataset.g === 'flip' ? flip() : grade(+b.dataset.g); };
 {
@@ -760,34 +741,35 @@ $('#grade').onclick = e => { const b = e.target.closest('[data-g]'); if (b) b.da
   const end = e => {
     if (!drag || e.pointerId !== id) return; drag = false; const up = e.type === 'pointerup';
     if (!moved) { if (up && Math.abs(e.clientY - y0) < 12) flip(); return; }
-    if (up && Math.abs(dx) > 100) return grade(dx > 0 ? 2 : 0);
+    if (up && Math.abs(dx) > 100) return grade(dx > 0 ? 1 : 0);
     f.style.transition = 'transform .45s var(--spring)'; f.style.transform = ''; $$('.stamp').forEach(s => s.style.opacity = 0);
   };
   st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
 }
-addEventListener('keydown', e => { // keyboard: space turns the card, 1 to 4 answer
+addEventListener('keydown', e => { // keyboard: space turns the card, 1 not learned, 2 learned
   if (!cur || $('.sheet.on') || e.metaKey || e.ctrlKey) return; const open = $('#flash').classList.contains('flip');
-  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); open ? grade(2) : flip(); } else if (open && /^[1-4]$/.test(e.key)) grade(e.key - 1);
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); open ? grade(1) : flip(); } else if (open && /^[12]$/.test(e.key)) grade(e.key - 1);
 });
 const PEN = m => `<div class="pen"><svg viewBox="0 0 92 76"><path fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" d="M60 8C34 0 6 14 6 38C6 62 32 72 54 68C78 63 90 44 82 26C76 12 58 6 38 10"/><text x="45" y="50" text-anchor="middle" fill="currentColor" font-size="33" font-weight="600" font-family="Inter Tight,sans-serif">${m}</text></svg></div>`;
 function done(title, text, btn, act, mark) {
   mode = 'done'; cur = null; $('#dEmoji').innerHTML = mark ? `<div class="mark">${Cat(1)}${PEN(mark)}</div>` : Cat(); $('#dTitle').textContent = title; $('#dText').textContent = text; $('#dAgain').textContent = btn; $('#dAgain').onclick = () => { haptic(); act(); }; pane('done'); setTimeout(() => wiggle($('#dEmoji')), 500);
 }
 function finish() {
-  const p = total ? first / total : 0, more = pool('__today').length, mark = p >= .6 ? Math.round(p * 100) : 0; renderPick(); // marked out of 100, as at school
-  done(p === 1 ? 'Harika!' : p >= .8 ? 'Çok iyi' : p >= .6 ? 'İyi' : 'Bugünlük bu kadar', `${total} kart bitti, ${first} tanesini ilk seferde bildin. ` + (more ? `Bugün için ${more} kart kaldı.` : nextLook()), more ? 'Devam et' : 'Tüm kartları çalış', () => { pickKey = more ? '__today' : '__all'; practice(); }, mark);
+  const no = said.filter(s => !s[1]).map(s => s[0]), yes = said.length - no.length, p = total ? yes / total : 0, mark = p >= .6 ? Math.round(p * 100) : 0, more = todo().length; renderPick(); // marked out of 100, as at school
+  const text = no.length ? `${total} karttan ${yes} tanesini öğrendin. ${no.length} kart Öğrenmediklerim listende bekliyor.` : `${total} kartın hepsini öğrendin.`;
+  done(p === 1 ? 'Harika!' : p >= .8 ? 'Çok iyi' : p >= .6 ? 'İyi' : 'Tur bitti', text, no.length ? `Öğrenmediğim ${no.length} kartı tekrar et` : more ? `Kalan ${more} kartı çalış` : 'Tüm kartları çalış', () => { if (no.length) return practice(no); pickKey = more ? '__today' : '__all'; practice(); }, mark);
   if (p === 1) rain();
 }
 
 // ---------- settings ----------
 function renderMore() {
   $$('#themeSet button').forEach(b => b.classList.toggle('on', b.dataset.t === (db.settings.theme || 'auto')));
-  $$('#perDay button').forEach(b => b.classList.toggle('on', +b.dataset.n === perDay())); $$('#openSet button').forEach(b => b.classList.toggle('on', (b.dataset.n === '1') === (db.settings.opening !== false)));
+  $$('#openSet button').forEach(b => b.classList.toggle('on', (b.dataset.n === '1') === (db.settings.opening !== false)));
   $('#decks').innerHTML = decksOf().map(n => `<div class="tr-i" data-d="${esc(n)}"><div class="t"><b>${esc(n)}</b><small>${db.cards.filter(c => deckOf(c) === n).length + ' kart'}</small></div><button data-a="name">Adını değiştir</button><button data-a="del">Sil</button></div>`).join('') || '<p style="margin:0">Henüz liste yok.</p>';
   $('#trash').innerHTML = db.trash.slice(0, 100).map(c => `<div class="tr-i"><div class="t"><b>${esc(c.front.slice(0, 80))}</b><small>${esc(c.back.slice(0, 80))}</small></div><button data-id="${esc(c.id)}">Geri al</button></div>`).join('') || '<p style="margin:0;color:var(--muted);font-size:14px">Çöp kutusu boş.</p>'; $('#emptyTrash').hidden = !db.trash.length;
   bulkPick.draw(bulkPick.value());
 }
-$('#perDay').onclick = e => { const b = e.target.closest('button'); if (b) { db.settings.perDay = +b.dataset.n; save(); haptic(); renderMore(); } };
+
 $('#themeSet').onclick = e => { const b = e.target.closest('button'); if (b) { db.settings.theme = b.dataset.t; save(); setTheme(); haptic(); renderMore(); } };
 $('#openSet').onclick = e => { const b = e.target.closest('button'); if (b) { db.settings.opening = b.dataset.n === '1'; save(); haptic(); renderMore(); } };
 $('#mkGo').onclick = () => { haptic(); newList(); };
@@ -829,7 +811,7 @@ $('#imp').onchange = async e => {
   try {
     const t = await f.text(); if (!/^\s*\{/.test(t)) { textFile(t, f.name); e.target.value = ''; return; }
     const d = JSON.parse(t); if (!Array.isArray(d.cards)) throw 0; const at = new Map(db.cards.map((c, i) => [c.id, i])); let n = 0, up = 0;
-    d.cards.forEach(c => { if (!c || typeof c.front !== 'string' || typeof c.back !== 'string' || !c.id) return; const i = at.get(c.id); if (i === undefined) { at.set(c.id, db.cards.length); db.cards.push(c); n++; } else if ((c.due || 0) > (db.cards[i].due || 0)) { for (const k of ['due', 'ivl', 'step', 'ease']) db.cards[i][k] = c[k]; up++; } });
+    d.cards.forEach(c => { if (c) fromDays(c); if (!c || typeof c.front !== 'string' || typeof c.back !== 'string' || !c.id) return; const i = at.get(c.id); if (i === undefined) { at.set(c.id, db.cards.length); db.cards.push(c); n++; } else if (c.known !== undefined && (c.at || 0) > (db.cards[i].at || 0)) { db.cards[i].known = c.known; db.cards[i].at = c.at; up++; } });
     ((d.settings && d.settings.lists) || []).forEach(keepList); const back = new Set(d.cards.map(c => c.id)); db.trash = db.trash.filter(c => !back.has(c.id)); save(); renderMore(); toast(`${n} kart eklendi` + (up ? `, ${up} kart güncellendi` : ''));
   } catch (_) { toast('Bu dosya okunamadı'); } e.target.value = '';
 };

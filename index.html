@@ -2,6 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<!-- Nothing leaves this app: the browser itself blocks every address but our own, and runs only the scripts below. Renew the sha256 values after any change to a script. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rcgvcodA214KW0bUMHRpjuuBKTC4C/QVSYY9f86iJ/c=' 'sha256-SIIdZRTZUZsNDDSy9XlocNHLqQZw0EFlTyGZxhex1XE=' 'sha256-H5ieYC9E4WZ01DW/N8TqIzuSH8MX+RvQpU+Mq6G1Ano='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -391,7 +394,7 @@ window.wiggle = (c, t = 0) => { const e = c.querySelector('svg'); e && e.animate
     <div class="box rv"><button class="btn block" id="mkGo" style="margin-bottom:12px">+ Yeni liste</button><div class="trash" id="decks"></div></div>
     <h3 class="rv">Yedek</h3>
     <div class="box rv">
-      <p>Kartların sadece bu telefonda durur. Ara sıra yedek al.</p>
+      <p>Uygulama hiçbir veri toplamaz. Kartların sadece bu telefonda durur, o yüzden ara sıra yedek al.</p>
       <button class="btn block soft" id="exp">Yedek al</button>
       <label class="btn block soft" style="margin-top:8px">Yedeği aç<input type="file" id="imp" accept=".json,.txt,.tsv,.csv,application/json,text/plain,text/csv"></label>
     </div>
@@ -792,8 +795,8 @@ $('#imp').onchange = async e => {
   try {
     const t = await f.text(); if (!/^\s*\{/.test(t)) { textFile(t, f.name); e.target.value = ''; return; }
     const d = JSON.parse(t); if (!Array.isArray(d.cards)) throw 0; const at = new Map(db.cards.map((c, i) => [c.id, i])); let n = 0, up = 0;
-    d.cards.forEach(c => { if (c) fromDays(c); if (!c || typeof c.front !== 'string' || typeof c.back !== 'string' || !c.id) return; const i = at.get(c.id); if (i === undefined) { at.set(c.id, db.cards.length); db.cards.push(c); n++; } else if (c.known !== undefined && (c.at || 0) > (db.cards[i].at || 0)) { db.cards[i].known = c.known; db.cards[i].at = c.at; up++; } });
-    ((d.settings && d.settings.lists) || []).forEach(keepList); const back = new Set(d.cards.map(c => c.id)); db.trash = db.trash.filter(c => !back.has(c.id)); save(); renderMore(); toast(`${n} kart eklendi` + (up ? `, ${up} kart güncellendi` : ''));
+    d.cards.forEach(x => { if (!x || typeof x.front !== 'string' || typeof x.back !== 'string' || !x.id) return; const str = v => typeof v === 'string' ? v : '', num = v => Number.isFinite(v) ? v : 0, c = fromDays({ id: String(x.id), front: x.front, back: x.back, note: str(x.note), deck: str(x.deck), created: num(x.created), at: num(x.at), due: num(x.due), ivl: num(x.ivl), ...(x.known === 0 || x.known === 1 ? { known: x.known } : {}) }); const i = at.get(c.id); if (i === undefined) { at.set(c.id, db.cards.length); db.cards.push(c); n++; } else if (c.known !== undefined && (c.at || 0) > (db.cards[i].at || 0)) { db.cards[i].known = c.known; db.cards[i].at = c.at; up++; } });
+    if (d.settings && Array.isArray(d.settings.lists)) d.settings.lists.forEach(keepList); const back = new Set(d.cards.map(c => c && String(c.id))); db.trash = db.trash.filter(c => !back.has(c.id)); save(); renderMore(); toast(`${n} kart eklendi` + (up ? `, ${up} kart güncellendi` : ''));
   } catch (_) { toast('Bu dosya okunamadı'); } e.target.value = '';
 };
 
